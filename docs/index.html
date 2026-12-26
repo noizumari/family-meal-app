@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>家族の食事予定</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="app-title">家族の食事予定</h1>
+        <span id="save-status" class="save-status" aria-live="polite"></span>
+      </div>
+
+      <div id="mock-banner" class="mock-banner" hidden>
+        モックモードで表示中（サーバー通信は行いません）
+      </div>
+
+      <nav class="week-nav" aria-label="週の切り替え">
+        <button type="button" id="prev-week-btn" class="nav-btn" aria-label="前の週へ">
+          <span aria-hidden="true">＜</span> 前週
+        </button>
+        <div id="week-range-label" class="week-range">--/--(月)〜--/--(日)</div>
+        <button type="button" id="next-week-btn" class="nav-btn" aria-label="次の週へ">
+          次週 <span aria-hidden="true">＞</span>
+        </button>
+      </nav>
+
+      <div class="sub-actions">
+        <button type="button" id="today-week-btn" class="sub-btn">今週へ戻る</button>
+        <button type="button" id="refresh-btn" class="sub-btn">更新</button>
+      </div>
+    </header>
+
+    <div id="toast" class="toast" role="alert" aria-live="assertive" hidden></div>
+
+    <main class="main">
+      <div id="loading-view" class="state-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <p id="loading-text">読み込み中...</p>
+      </div>
+
+      <div id="error-view" class="state-box state-error" hidden>
+        <p id="error-message" class="error-message"></p>
+        <button type="button" id="retry-btn" class="primary-btn">再読み込み</button>
+      </div>
+
+      <div id="table-container" class="table-container" hidden>
+        <table class="meal-table" aria-label="1週間の食事予定表">
+          <thead id="meal-thead"></thead>
+          <tbody id="meal-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="legend">
+        <span class="legend-item"><span class="mark mark-needed">〇</span> 要（デフォルト）</span>
+        <span class="legend-item"><span class="mark mark-not-needed">×</span> 不要</span>
+      </div>
+      <p class="footer-note">自分の列のみタップして切り替えできます（昨日以前は閲覧専用）</p>
+    </footer>
+  </div>
+
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
